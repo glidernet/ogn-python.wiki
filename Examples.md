@@ -10,8 +10,7 @@ This example prints some text each time an Aircraft- or ReceiverBeacon is receiv
 ```
 #!/usr/bin/env python3
 
-from ogn.model.receiver_beacon import ReceiverBeacon
-from ogn.model.aircraft_beacon import AircraftBeacon
+from ogn.model import AircraftBeacon, ReceiverBeacon
 from ogn.gateway.client import ognGateway
 
 
