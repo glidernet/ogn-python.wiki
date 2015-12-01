@@ -44,26 +44,20 @@ follow the instructions for
 
 ```
 from datetime import datetime, timedelta
- 
-from sqlalchemy import create_engine, func
-from sqlalchemy.orm import sessionmaker
- 
+from sqlalchemy import func
+
 from ogn.model import AircraftBeacon
- 
-# prepare db
-engine = create_engine('sqlite:///beacons.db')
-Session = sessionmaker(bind=engine)
-session = Session()
- 
+from ogn.commands.dbutils import session
+
 def show_last_hour():
     query = session.query(AircraftBeacon.receiver_name, func.count(AircraftBeacon.id)) \
         .filter(AircraftBeacon.timestamp > (datetime.utcnow() - timedelta(hours=1))) \
         .group_by(AircraftBeacon.receiver_name) \
         .order_by(AircraftBeacon.receiver_name)
- 
+
     for [receiver_name, message_count] in query.all():
         print("{0:9s}: {1:5d}".format(receiver_name, message_count))
- 
+
 if __name__ == '__main__':
     show_last_hour()
 ```
