@@ -1,6 +1,6 @@
 The gateway of ogn-python stores all beacons to a database and your program connects to this database.
-If you want to process the incoming beacons before they hit any database, we recommend you to use
-[python-ogn-client](https://github.com/glidernet/python-ogn-client) directly to connect to the OGN.
+If you want to process the incoming beacons before they hit any database, use
+[python-ogn-client](https://github.com/glidernet/python-ogn-client) directly.
 
 Before you can execute the following example, you have to
 - install dependencies and create the database ([installation and setup](https://github.com/glidernet/ogn-python#installation-and-setup))
