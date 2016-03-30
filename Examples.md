@@ -1,39 +1,8 @@
-There are two possible ways to handle data from OGN with this framework.
-- Run the ogn.gateway to store all beacons in a database.
-  Your own program then connects to this database.
-- Implement your own gateway by using ogn.gateway with a custom callback function.
-  Each time a beacon is received, this function gets called and you can process the incoming data directly.
+The gateway of ogn-python stores all beacons to a database and your program connects to this database.
+If you want to process the incoming beacons before they hit any database, we recommend you to use
+[python-ogn-client](https://github.com/glidernet/python-ogn-client) directly to connect to the OGN.
 
-## Use a custom callback
-This example prints some text each time an Aircraft- or ReceiverBeacon is received.
-
-```
-#!/usr/bin/env python3
-
-from ogn.model import AircraftBeacon, ReceiverBeacon
-from ogn.gateway.client import ognGateway
-
-
-def process_beacon(beacon):
-    if type(beacon) is AircraftBeacon:
-        print('Received aircraft beacon from {}'.format(beacon.name))
-    elif type(beacon) is ReceiverBeacon:
-        print('Received receiver beacon from {}'.format(beacon.name))
-
-
-if __name__ == '__main__':
-    gateway = ognGateway(aprs_user='N0CALL')
-    gateway.connect()
-
-    try:
-        gateway.run(callback=process_beacon, autoreconnect=True)
-    except KeyboardInterrupt:
-        print('\nStop ogn gateway')
-
-    gateway.disconnect()
-```
-
-## Use the database
+## Example: Sum of received messages per receiver
 This example connects with the default database from ogn-python and
 shows the sum of received messages per receiver in the last hour.
 To create the database and receive the beacons,
